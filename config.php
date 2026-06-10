@@ -15,6 +15,9 @@
 // set this to always use . in sprintf 
 setlocale(LC_NUMERIC, 'en_US') ;
 @ini_set('auto_detect_line_endings',true);
+if (function_exists('date_default_timezone_set') && !ini_get('date.timezone')) {
+    date_default_timezone_set('UTC');
+}
 
 // This file contains default values and is overwritten on new updates -installs
 // Dont edit this file, edit site/config_custom.php instead
@@ -954,6 +957,8 @@ if ($db) {
 
 // replace the php array with DB entries
 require_once dirname(__FILE__)."/CL_brands.php";
-brands::getBrandsListFromDB();
+if ($db) {
+    brands::getBrandsListFromDB();
+}
 
 ?>

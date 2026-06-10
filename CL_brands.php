@@ -130,6 +130,9 @@ class brands {
     function getBrandsListFromDB(){
         global $CONF,$db;
         $CONF['brands']['list']=array();
+        if (!$db) {
+            return;
+        }
         $query="SELECT * FROM  leonardo_brands order by brandID ASC";
         $res= $db->sql_query($query);
         $rows = array();
