@@ -50,6 +50,20 @@ CREATE TABLE `leonardo_users` (
 ) ENGINE=MyISAM  DEFAULT CHARSET=utf8 PACK_KEYS=0;
 
 
+-- --------------------------------------------------------
+-- 
+-- Table structure for table `leonardo_friends`
+-- 
+
+DROP TABLE IF EXISTS `leonardo_friends`;
+CREATE TABLE `leonardo_friends` (
+  `userID` mediumint(8) NOT NULL,
+  `friendUserID` mediumint(8) NOT NULL,
+  PRIMARY KEY (`userID`,`friendUserID`),
+  KEY `friendUserID` (`friendUserID`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
+
+
 -- 
 -- Table structure for table `leonardo_temp_users`
 -- 
